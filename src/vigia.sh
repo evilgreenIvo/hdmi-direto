@@ -41,7 +41,14 @@ espelhar
 # Caminho 2: aceita o pedido no lugar do usuário
 ligadas() { cmd display get-displays -i -t "$TIPO" 2>/dev/null; }
 conectadas() { cmd display get-displays -i -c "$TODAS" -t "$TIPO" 2>/dev/null; }
+# A resposta passa por $( ): apontar o cmd direto pro arquivo em /data/adb faz o
+# SELinux barrar o system_server, e a tela não liga ("Failed transaction").
+liga() {
+  resp=$(cmd display enable-display "$1" 2>&1)
+  [ -n "$resp" ] && [ "$resp" != "$ultima" ] && { ultima=$resp; anota "resposta do Android: $resp"; }
+}
 aceita() {
+  ultima=
   espelhar
   n=0
   while [ $n -lt 80 ]; do
@@ -52,7 +59,7 @@ aceita() {
         acesas=" $(echo $(ligadas)) "
         falta=
         for id in $ids; do
-          case "$acesas" in *" $id "*) ;; *) falta=1; cmd display enable-display "$id" >> "$LOG" 2>&1 ;; esac
+          case "$acesas" in *" $id "*) ;; *) falta=1; liga "$id" ;; esac
         done
         [ -z "$falta" ] && { anota "tela externa com imagem (id $(echo $ids), tentativa $n)"; return; } ;;
     esac
