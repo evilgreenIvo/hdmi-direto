@@ -13,7 +13,7 @@ Módulo pra Android com root: ligou o cabo HDMI, a imagem já aparece na TV, sem
 ## Bom saber
 
 - Feito pra Android 14 ou mais novo, em ROM baseada no AOSP. O pedido do "Ready For" da Motorola é outro e não é coberto.
-- A versão 1.1 foi testada num Galaxy S23 (Android 16) com uma tela simulada, ainda não com um cabo de verdade.
+- A versão 1.1 funcionou com cabo HDMI num Motorola Edge com ROM customizada.
 - A imagem aparece mesmo com o celular bloqueado.
 - No Android 16, mostra sempre a mesma imagem do celular, e não o modo área de trabalho.
 - Pra voltar ao normal, remova o módulo e reinicie.
